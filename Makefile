@@ -18,7 +18,7 @@ GO=go
 
 all: build
 
-tools: | versioncheck
+tools: buildtools/tools.go | versioncheck
 	set -e; for DEP in $(shell grep "_ " buildtools/tools.go | awk '{ print $$2 }' | grep -v go-spew); do \
 		( cd buildtools && $(GO) install $$DEP@latest ) ; \
 	done

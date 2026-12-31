@@ -1,37 +1,64 @@
-linters-settings:
-  gocritic:
-    enabled-tags:
-      - performance
-      - style
-      - experimental
-  gocyclo:
-    min-complexity: 20
-  goconst:
-    min-len: 8
-    min-occurrences: 12
-  lll:
-    line-length: 120
-  exhaustive:
-    default-signifies-exhaustive: true
+version: "2"
 linters:
-  enable-all: true
-  fast: false
+  default: all
   disable:
     - depguard
+    - exhaustruct
+    - gomodguard
     - nlreturn
+    - noinlineerr
     - nonamedreturns
     - perfsprint
     - varnamelen
     - wsl
-    # deprecated
-    - tenv
+    - wsl_v5
+  settings:
+    exhaustive:
+      default-signifies-exhaustive: true
+    goconst:
+      min-len: 8
+      min-occurrences: 12
+    gocritic:
+      enabled-tags:
+        - performance
+        - style
+        - experimental
+    gocyclo:
+      min-complexity: 20
+    lll:
+      line-length: 120
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    rules:
+      - path: (.+)\.go$
+        text: any new system should use AES
+      - path: (.+)\.go$
+        text: 'SA1019: crypto/cipher\.NewCFB(De|En)crypter has been deprecated'
+      - path: (.+)\.go$
+        text: 'Magic number: 8\D '
+      - path: (.+)\.go$
+        text: 'Magic number: 512\D '
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
 issues:
-  max-same-issues: 0
   max-issues-per-linter: 0
-  exclude-use-default: true
-  exclude:
-    - "any new system should use AES"
-    - "SA1019: cipher.NewCFBDecrypter has been deprecated"
-    - "SA1019: cipher.NewCFBEncrypter has been deprecated"
-    - 'Magic number: 8\D '
-    - 'Magic number: 512\D '
+  max-same-issues: 0
+formatters:
+  enable:
+    - gci
+    - gofmt
+    - gofumpt
+    - goimports
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
